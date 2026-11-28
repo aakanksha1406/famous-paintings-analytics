@@ -1,4 +1,4 @@
-# Paintings-Insights
+# Famous Paintings | Museum Reach & Canvas Pricing
 
 **Monet has 91 fewer works than Renoir in this catalog, yet appears in nearly twice as many museums. And when the same artwork is listed in two common canvas sizes, the larger format costs exactly 90 more in 99.96% of matched cases.**
 
