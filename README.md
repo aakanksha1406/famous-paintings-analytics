@@ -26,7 +26,7 @@ Holding size fixed answers a different question. At **30 × 40 inches**, Peter P
 
 ## Power BI dashboard
 
-![Artist Representation and Artwork Pricing dashboard showing museum reach, artist price comparisons, and discount bands](<./image(20261128-101048).png>)
+[Artist Representation and Artwork Pricing dashboard showing museum reach, artist price comparisons, and discount bands]
 
 Use the **Artist** and **Art Style** slicers to explore museum reach and pricing. The fixed-size price chart compares eligible artists at **30 × 40 inches**.
 
