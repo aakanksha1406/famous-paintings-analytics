@@ -40,8 +40,4 @@ Filter by **Artist** or **Art Style** to explore museum reach, concentration at 
 - **Representation.** A windowed sum and `RANK()` calculate the share of each artist’s linked works at their leading museum, retaining ties. Only **30.9%** of distinct works have a recorded museum link.
 - **Pricing.** Artist averages use a single canvas size and a 10-work minimum. The paired-size analysis joins listings on `work_id` to compare prices for the same artwork. Prices describe listed offers.
 
-## Reproduce the analysis
 
-1. Load the [Famous Paintings CSVs](https://www.kaggle.com/datasets/mexwell/famous-paintings) into a MySQL 8 working schema. Preserve blank museum IDs as `NULL` and import `size_id` as text.
-2. Run the validation script, then the artist and pricing scripts. The validation script includes an `UPDATE` that standardizes the country label in the working `museum` table.
-3. Import the four original tables into Power BI, remove exact duplicates in Power Query, and verify the report totals against the figures above.
