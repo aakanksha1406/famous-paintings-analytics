@@ -40,12 +40,27 @@ Use the **Artist** and **Art Style** slicers to explore museum reach and pricing
 | [`Artist Representation.sql`](./Artist%20Representation.sql) | Which artists lead by artwork count, museum count, and country reach? How concentrated is their representation? Which museum countries have the most linked works? |
 | [`Artwork Pricing Analysis.sql`](./Artwork%20Pricing%20Analysis.sql) | Which price bands and canvas sizes are most common? Who leads the same-size price comparison? How much does the larger format add for the same artwork? Where are the steepest discounts? |
 
-## Data model and methodology
+
+## Project Architecture
 
 **Source CSVs → MySQL 8 → Power Query → Power BI**
 
-- **Model.** The report uses four original tables. `artist` and `museum` link to `work`, and `work` links to `product_size`. `canvas_size` provides the size reference for SQL validation.
-- **Validation.** Comparing raw and distinct counts identified **60 duplicate artwork rows** and **687 duplicate pricing rows**. The analysis counts artworks by `work_id` and listings by `(work_id, size_id)`. It combines `UK` and `United Kingdom` before reporting geography.
-- **Representation.** A windowed sum and `RANK()` calculate the share of each artist’s linked works at their leading museum, retaining ties. Only **30.9%** of distinct works have a recorded museum link.
-- **Pricing.** Artist averages use a single canvas size and a 10-work minimum. The paired-size analysis joins listings on `work_id`. The SQL groups by percentage increase, and the finding above uses absolute differences from the same matched pairs. Prices describe listed offers.
+| Stage | What happens |
+| --- | --- |
+| **Source data** | The original Famous Paintings CSVs are loaded into MySQL. |
+| **SQL analysis** | MySQL scripts check for duplicates and invalid prices, standardize museum country labels, and analyze artist reach and listed prices. |
+| **Data preparation** | Power BI imports the original `artist`, `museum`, `work`, and `product_size` tables from MySQL. Power Query removes exact duplicates and sets the data types. |
+| **Reporting** | The Power BI dashboard lets viewers filter by artist and art style to explore museum reach, listed prices, and discounts. |
+
+### Power BI Data Model
+
+| One side | Many side | Join key |
+| --- | --- | --- |
+| Artist | Work | `artist_id` |
+| Museum | Work | `museum_id` |
+| Work | Product Size | `work_id` |
+
+Each artwork is counted once using `work_id`. Each price listing is counted
+once per `(work_id, size_id)`, so an artwork can have multiple canvas options.
+The `canvas_size` table serves as a SQL reference for size labels and dimensions.
 
