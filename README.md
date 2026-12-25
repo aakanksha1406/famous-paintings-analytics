@@ -2,7 +2,7 @@
 
 **Monet has 91 fewer works than Renoir in this catalog, yet appears in nearly twice as many museums. And when the same artwork is listed in two common canvas sizes, the larger format costs exactly 90 more in 99.96% of matched cases.**
 
-This MySQL 8 and Power BI project explores two questions: how widely are artists represented across museums, and how much do canvas size and artist matter when comparing listed prices?
+This MySQL 8 and Power BI project explores two questions: how widely are artists represented across museums, and how much do canvas size and artist matter when comparing listed prices? 
 
 | Distinct artworks | Museum-linked artworks | Median listed price |
 | ---: | ---: | ---: |
